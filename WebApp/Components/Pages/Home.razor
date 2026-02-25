@@ -1,0 +1,95 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using BusinessLayer
+@using DAL
+@using Entities
+
+@inject IBookBusiness bookBus
+
+<PageTitle>Biblioteka</PageTitle>
+
+<h1>Zdravo prijatelji!</h1>
+<div class="container">
+<EditForm Model="@book" OnValidSubmit="Add" FormName="addBook">
+    <DataAnnotationsValidator />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-muted">Name</label>
+            <InputText @bind-Value="book.Name" class="form-control bg-light border-0" />
+            <ValidationMessage For="@(() => book.Name)" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-muted">Price</label>
+            <InputText @bind-Value="book.Description" class="form-control bg-light border-0" />
+            <ValidationMessage For="@(() => book.Description)" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-muted">Unesite broj proizvoda</label>
+            <InputNumber @bind-Value="book.NumberOfPages" class="form-control bg-light border-0" />
+            <ValidationMessage For="@(() => book.NumberOfPages)" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">Save</button>
+        <p class="text-danger">@error</p>
+    </div>
+</EditForm>
+</div>
+
+<table class="table text-center container">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Ime proizvoda</th>
+            <th scope="col">Cena</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (var item in Books)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Description</td>
+                    <td>@item.NumberOfPages</td
+                </tr>
+            }
+        }
+
+    </tbody>
+</table>
+
+<div style="grid-template-columns: 1fr 1fr 1fr 1fr;" class="container d-grid gap-3">
+    @foreach (var item in Books)
+    {
+    <div class="card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">@item.Name</h5>
+            <p class="card-text">@item.Description.</p>
+            <p class="card-text">@item.NumberOfPages.</p>
+        </div>
+    </div>
+    }
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    public Book book { get; set; } = new();
+    private string? error { get; set; } = null;
+    private static BookBusiness productBus = new BookBusiness(new BookRepository());
+
+    private List<Book> Books { get; set; } = productBus.GetAll();
+
+
+
+    private void Add()
+    {
+        var result = productBus.Add(book);
+        if (result.Status == false)
+        {
+            error = result.Message;
+        }
+
+        Books = productBus.GetAll();
+    }
+}

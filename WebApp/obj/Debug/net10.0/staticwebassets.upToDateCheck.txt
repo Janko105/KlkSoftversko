@@ -1,0 +1,8 @@
+C:\Users\Janko\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.2\build\..\_framework\blazor.server.js
+C:\Users\Janko\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.2\build\..\_framework\blazor.web.js
+Components\Layout\ReconnectModal.razor.js
+C:\Users\Janko\Desktop\jedanjedini\prviklkSI\WebApp\Components\Layout\ReconnectModal.razor.js
+C:\Users\Janko\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.2\_framework\blazor.web.js
+C:\Users\Janko\Desktop\jedanjedini\prviklkSI\WebApp\wwwroot\app.css
+C:\Users\Janko\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.2\_framework\blazor.server.js
+wwwroot\app.css

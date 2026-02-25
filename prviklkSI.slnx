@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="BusinessLayer/BusinessLayer.csproj">
+    <BuildDependency Project="Core/Core.csproj" />
+    <BuildDependency Project="DAL/DAL.csproj" />
+    <BuildDependency Project="Entities/Entities.csproj" />
+  </Project>
+  <Project Path="Core/Core.csproj" />
+  <Project Path="DAL/DAL.csproj">
+    <BuildDependency Project="Core/Core.csproj" />
+  </Project>
+  <Project Path="Entities/Entities.csproj" />
+  <Project Path="WebApp/WebApp.csproj" />
+</Solution>
